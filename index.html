@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ملاحظاتي</title>
+<meta name="theme-color" content="#2f6fed">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <aside id="sidebar">
+    <div class="side-head">
+      <h1>📝 ملاحظاتي</h1>
+      <button id="themeBtn" class="icon-btn" title="الوضع الداكن">🌓</button>
+    </div>
+    <input id="search" type="search" placeholder="بحث في كل الصفحات…" autocomplete="off">
+    <div id="tagFilter"></div>
+    <div id="results" hidden></div>
+    <nav id="tree"></nav>
+    <button id="newRoot" class="primary">＋ صفحة جديدة</button>
+  </aside>
+  <div id="backdrop"></div>
+  <main id="main">
+    <header class="top">
+      <button id="menuBtn" class="icon-btn" title="القائمة">☰</button>
+      <div id="crumbs"></div>
+      <span id="status">محفوظ</span>
+    </header>
+    <section id="pageView" hidden>
+      <input id="title" placeholder="بدون عنوان" dir="auto">
+      <div id="tagsRow"><div id="tags"></div><input id="tagInput" placeholder="＋ وسم" dir="auto"></div>
+      <div id="toolbar">
+        <button data-cmd="h1">عنوان 1</button>
+        <button data-cmd="h2">عنوان 2</button>
+        <button data-cmd="p">نص</button>
+        <button data-cmd="bold"><b>B</b></button>
+        <button data-cmd="italic"><i>I</i></button>
+        <button data-cmd="ul">• قائمة</button>
+        <button data-cmd="ol">1. قائمة</button>
+        <button data-cmd="todo">☑ مهمة</button>
+        <button data-cmd="addchild">＋ صفحة فرعية</button>
+        <button data-cmd="delete" class="danger">🗑</button>
+      </div>
+      <div id="editor" contenteditable="true" dir="auto" spellcheck="true" data-placeholder="اكتب هنا…"></div>
+    </section>
+    <section id="empty"><p>اختر صفحة أو أنشئ صفحة جديدة.</p></section>
+  </main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

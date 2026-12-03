@@ -1,0 +1,63 @@
+:root{--bg:#fff;--fg:#1f2430;--muted:#6b7280;--side:#f5f6f8;--line:#e5e7eb;--acc:#2f6fed;--hover:#e9ecf3;--sel:#dbe6ff}
+[data-theme=dark]{--bg:#16181d;--fg:#e8eaf0;--muted:#9aa0ad;--side:#1d2027;--line:#2c303a;--acc:#6b9bff;--hover:#272b35;--sel:#2b3a5c}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:system-ui,"Segoe UI",Roboto,"Noto Naskh Arabic","Noto Sans Arabic",Tahoma,sans-serif;background:var(--bg);color:var(--fg);font-size:17px}
+#app{display:flex;height:100dvh}
+#sidebar{width:300px;background:var(--side);border-inline-end:1px solid var(--line);display:flex;flex-direction:column;padding:12px;gap:8px;overflow:hidden}
+.side-head{display:flex;justify-content:space-between;align-items:center}
+.side-head h1{font-size:1.15rem;margin:0}
+input,button{font:inherit;color:inherit}
+#search,#tagInput{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+button{cursor:pointer;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 10px}
+button:hover{background:var(--hover)}
+button.primary{background:var(--acc);color:#fff;border:0;padding:10px}
+.icon-btn{border:0;background:transparent;font-size:1.2rem}
+#tree,#results{flex:1;overflow:auto}
+#results[hidden]{display:none}
+.node{display:flex;align-items:center;gap:2px;border-radius:8px;padding:2px 4px;cursor:pointer}
+.node:hover{background:var(--hover)}
+.node.sel{background:var(--sel)}
+.node .tog{width:26px;border:0;background:none;padding:2px;color:var(--muted)}
+.node .name{flex:1;padding:7px 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.node .add{border:0;background:none;color:var(--muted);opacity:.7}
+.res{padding:8px;border-radius:8px;cursor:pointer}
+.res:hover{background:var(--hover)}
+.res small{display:block;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+mark{background:#ffe066;color:#000;border-radius:3px}
+#tagFilter{display:flex;flex-wrap:wrap;gap:6px}
+.tag{background:var(--hover);border-radius:999px;padding:3px 10px;font-size:.85rem;cursor:pointer;border:1px solid transparent}
+.tag.on{background:var(--acc);color:#fff}
+.tag .x{margin-inline-start:6px;opacity:.7}
+#main{flex:1;display:flex;flex-direction:column;min-width:0}
+.top{display:flex;align-items:center;gap:8px;padding:8px 14px;border-bottom:1px solid var(--line)}
+#menuBtn{display:none}
+#crumbs{flex:1;color:var(--muted);font-size:.9rem;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#status{font-size:.8rem;color:var(--muted)}
+#pageView{flex:1;overflow:auto;padding:18px clamp(14px,6vw,64px);max-width:900px;width:100%;margin:0 auto}
+#title{width:100%;font-size:2rem;font-weight:700;border:0;outline:0;background:transparent;padding:4px 0}
+#tagsRow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 10px}
+#tags{display:flex;flex-wrap:wrap;gap:6px}
+#tagInput{width:110px;padding:4px 10px;border-radius:999px;font-size:.85rem}
+#toolbar{display:flex;flex-wrap:wrap;gap:6px;position:sticky;top:-18px;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line);z-index:2}
+#editor{min-height:50vh;outline:0;line-height:1.8;padding:14px 0 40vh}
+#editor:empty::before{content:attr(data-placeholder);color:var(--muted)}
+#editor h1{font-size:1.7rem;margin:.6em 0 .3em}
+#editor h2{font-size:1.3rem;margin:.6em 0 .3em}
+#editor ul,#editor ol{padding-inline-start:1.6em}
+.todo{display:flex;gap:8px;align-items:flex-start}
+.todo input{width:20px;height:20px;margin-top:6px;flex:none}
+.todo .t{flex:1;min-width:0}
+.todo.done .t{text-decoration:line-through;color:var(--muted)}
+#empty{display:flex;flex:1;align-items:center;justify-content:center;color:var(--muted)}
+#empty[hidden],#pageView[hidden]{display:none}
+.danger{color:#d33}
+@media(max-width:760px){
+ #sidebar{position:fixed;inset-block:0;inset-inline-start:0;width:84%;max-width:340px;z-index:20;transform:translateX(100%);transition:transform .2s;box-shadow:0 0 20px #0005}
+ #sidebar.open{transform:none}
+ #backdrop{position:fixed;inset:0;background:#0006;z-index:10;display:none}
+ #backdrop.show{display:block}
+ #menuBtn{display:block}
+ #title{font-size:1.6rem}
+ #toolbar button{padding:8px 11px}
+}
